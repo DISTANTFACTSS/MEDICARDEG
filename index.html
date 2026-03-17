@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCard Pro | Secure Emergency DBMS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <div class="login-card">
+            <div class="logo">🏥 MediCard <span>ADMIN</span></div>
+            <p>System Lockdown: Authorized Access Only</p>
+            <input type="text" id="user-input" placeholder="Admin Username">
+            <input type="password" id="pass-input" placeholder="Admin Password">
+            <button onclick="validateLogin()" class="btn-primary">Verify & Decrypt</button>
+            <p id="login-error" class="error-msg hidden">Unauthorized Credentials</p>
+        </div>
+    </div>
+
+    <div id="main-content" class="hidden">
+        <div class="app-container">
+            <header>
+                <div class="logo">🏥 MediCard</div>
+                <nav>
+                    <button onclick="showTab('scan')" id="btn-scan" class="active">Scanner</button>
+                    <button onclick="showTab('reg')" id="btn-reg">Register</button>
+                    <button onclick="showTab('records')" id="btn-records">Database</button>
+                    <button onclick="logout()" class="btn-logout">Logout</button>
+                </nav>
+            </header>
+
+            <main>
+                <section id="tab-scan">
+                    <div class="card">
+                        <h3>Emergency QR Scanner</h3>
+                        <div id="reader"></div> 
+                        <div class="search-box">
+                            <input type="text" id="manual-search" placeholder="Manual ID Search">
+                            <button onclick="searchPatient()">Find</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tab-reg" class="hidden">
+                    <div class="card">
+                        <h3>New Patient Registration</h3>
+                        <input type="text" id="reg-id" placeholder="Patient ID (Unique)">
+                        <input type="text" id="reg-name" placeholder="Full Name">
+                        <input type="date" id="reg-dob" title="Date of Birth">
+                        <input type="text" id="reg-location" placeholder="Current Location/City">
+                        
+                        <div class="input-row">
+                            <input type="text" id="reg-father" placeholder="Father's Name">
+                            <input type="text" id="reg-mother" placeholder="Mother's Name">
+                        </div>
+
+                        <input type="text" id="reg-blood" placeholder="Blood Group (e.g., AB+ve)">
+                        
+                        <label class="field-label">Medical Warnings:</label>
+                        <textarea id="reg-allergies" placeholder="Allergies (specifically to Painkillers)"></textarea>
+                        <textarea id="reg-heart" placeholder="History of Heart Problems"></textarea>
+                        <textarea id="reg-history" placeholder="Other General Medical History"></textarea>
+                        
+                        <button class="btn-primary" onclick="saveNewPatient()">Encrypt & Save to DBMS</button>
+                    </div>
+                </section>
+
+                <section id="tab-records" class="hidden">
+                    <div class="card">
+                        <h3>Secure Patient Directory</h3>
+                        <div id="db-list"></div>
+                    </div>
+                </section>
+
+                <section id="tab-profile" class="hidden">
+                    <div class="full-page-record">
+                        <button class="btn-back" onclick="showTab('records')">← Back to Directory</button>
+                        
+                        <div class="profile-header">
+                            <h2 id="view-name">---</h2>
+                            <span class="badge" id="view-id">ID: ---</span>
+                        </div>
+                        
+                        <div class="info-grid">
+                            <div class="card">
+                                <strong>Personal Details</strong>
+                                <p><strong>DOB:</strong> <span id="view-dob"></span></p>
+                                <p><strong>Location:</strong> <span id="view-location"></span></p>
+                                <p><strong>Father:</strong> <span id="view-father"></span></p>
+                                <p><strong>Mother:</strong> <span id="view-mother"></span></p>
+                            </div>
+
+                            <div class="card warning-card">
+                                <strong>⚠️ Critical Medical Alerts</strong>
+                                <p><strong>Blood Group:</strong> <span id="view-blood"></span></p>
+                                <hr>
+                                <p><strong>Painkiller Allergies:</strong><br><span id="view-allergies" class="alert-text"></span></p>
+                                <p><strong>Heart History:</strong><br><span id="view-heart" class="alert-text"></span></p>
+                            </div>
+
+                            <div class="card">
+                                <strong>General Medical Notes</strong>
+                                <div id="view-history" class="history-box"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

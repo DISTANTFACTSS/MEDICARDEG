@@ -1,0 +1,39 @@
+:root { --primary: #0056b3; --bg: #f4f7f9; --white: #ffffff; --danger: #d93025; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); margin: 0; }
+
+#login-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--primary); display: flex; align-items: center; justify-content: center; z-index: 9999;
+}
+.login-card {
+    background: white; padding: 35px; border-radius: 15px; text-align: center;
+    width: 85%; max-width: 360px; box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.app-container { width: 100%; max-width: 500px; background: white; min-height: 100vh; margin: auto; box-shadow: 0 0 15px rgba(0,0,0,0.05); }
+header { background: var(--primary); color: white; padding: 15px; text-align: center; }
+nav { display: flex; gap: 5px; margin-top: 10px; overflow-x: auto; padding-bottom: 5px; }
+nav button { flex-shrink: 0; background: rgba(255,255,255,0.15); border: 1px solid white; color: white; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+nav button.active { background: white; color: var(--primary); font-weight: bold; }
+.btn-logout { background: #ff4444 !important; border: none !important; }
+
+.card { margin: 15px; padding: 18px; border-radius: 12px; border: 1px solid #eee; background: white; }
+input, textarea { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+textarea { height: 80px; resize: none; }
+.input-row { display: flex; gap: 10px; }
+.field-label { font-weight: bold; font-size: 13px; color: #555; display: block; margin-bottom: 5px; }
+
+#reader { border-radius: 10px; overflow: hidden; border: 2px solid var(--primary) !important; }
+.search-box { display: flex; gap: 5px; margin-top: 15px; }
+.search-box input { margin-bottom: 0; }
+.search-box button { background: var(--primary); color: white; border: none; border-radius: 8px; padding: 0 15px; cursor: pointer; }
+
+.hidden { display: none; }
+.badge { background: #eef5ff; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-weight: bold; }
+.btn-primary { background: var(--primary); color: white; border: none; padding: 14px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+
+.warning-card { border-left: 6px solid var(--danger) !important; background: #fff8f8 !important; }
+.alert-text { color: var(--danger); font-weight: bold; margin-bottom: 10px; display: block; }
+.history-box { font-size: 14px; line-height: 1.5; color: #444; white-space: pre-wrap; background: #f9f9f9; padding: 10px; border-radius: 5px; }
+.btn-back { background: none; border: none; color: var(--primary); font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+.error-msg { color: var(--danger); font-weight: bold; margin-top: 10px; font-size: 13px; }
